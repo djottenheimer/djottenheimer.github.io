@@ -18,7 +18,7 @@ footer{position:fixed;pointer-events:none;bottom:0;background:none;height:14svh}
 section:before{content:"";position:absolute;inset:auto 0 0;height:14svh;background:linear-gradient(transparent,#050910e8);pointer-events:none}
 small,footer,button,figcaption{font:11px/1.5 'Courier New',monospace;letter-spacing:.13em;text-transform:uppercase}
 small{color:#ccd7e7}
-section{height:100svh;min-height:520px;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;isolation:isolate;display:flex;align-items:center;padding:0 7vw}
+section{height:100vh;height:100dvh;min-height:520px;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;isolation:isolate;display:flex;align-items:center;padding:0 7vw}
 canvas,.art{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 #probes{background:#050910;--muted:#707070}
 .copy{pointer-events:none}
@@ -144,10 +144,9 @@ small{max-width:53vw;font-size:9px}
 #response{position:absolute;inset:10% 0}
 #rpe{position:absolute;right:5%;text-align:right;top:9%;width:min(36%,510px);font:clamp(11px,1vw,15px)/1.4 "Courier New",monospace;text-transform:uppercase;letter-spacing:.13em}
 #rpe .scale,#rpe .ticks{width:50%;margin-left:auto}
-#rpe .scale{display:flex;height:10px;margin:8px 0 4px auto}
-#rpe .scale i{flex:1}
-#rpe .ticks{display:flex;justify-content:space-between;font-size:.86em;letter-spacing:0;color:#b7c2d0}
-#rpe .ticks span{width:0;display:flex;justify-content:center;white-space:nowrap}
+#rpe .scale{height:10px;margin:8px 0 4px auto}
+#rpe .ticks{display:grid;grid-template-columns:0 1fr 0;justify-items:center;font-size:.86em;letter-spacing:0;color:#b7c2d0}
+#rpe .ticks span{width:max-content;white-space:nowrap}
 @media(max-width:850px){
 #rpe{width:39%;font-size:10px}
 }
@@ -234,6 +233,6 @@ small{max-width:53vw;font-size:9px}
 <script src="gallery/points.js"></script>
 <script src="gallery/choices.js"></script>
 <script src="gallery/prediction-data.js"></script>
-<script src="gallery/prediction.js"></script>
+<script src="gallery/prediction.js?v=2"></script>
 <script src="gallery/show.js"></script>
 </html>
