@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neuroscience — David Ottenheimer</title>
+<style>
+@font-face{font-family:"IBM Plex Mono";src:url("gallery/fonts/ibm-plex-mono-300-normal.woff2") format("woff2");font-weight:300;font-display:swap}
+*{box-sizing:border-box}
+html{background:#050910;color:#faf8f1;scroll-snap-type:y proximity;font:16px Arial,sans-serif;--edge:5vw;--highlight:#36db91}
+body,h1,h2,p{margin:0}
+a{color:inherit;text-decoration:none}
+a:is(:hover,:focus-visible),button:is(:hover,:focus-visible),#population button:is(:hover,:focus-visible){color:var(--highlight)}
+::selection{background:var(--highlight);color:#050910}
+header,footer{position:absolute;z-index:3;display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 var(--edge);height:12svh;left:0;background:linear-gradient(#050910d9,transparent)}
+header{top:0;font-size:15px}
+svg{vertical-align:middle}
+footer{position:fixed;pointer-events:none;bottom:0;background:none;height:14svh}
+section:before{content:"";position:absolute;inset:auto 0 0;height:14svh;background:linear-gradient(transparent,#050910e8);pointer-events:none}
+small,footer,button,figcaption{font:11px/1.5 'Courier New',monospace;letter-spacing:.13em;text-transform:uppercase}
+small{color:#ccd7e7}
+section{height:100svh;min-height:520px;position:relative;overflow:hidden;scroll-snap-align:start;isolation:isolate;display:flex;align-items:center;padding:0 7vw}
+canvas,.art{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#probes{background:#050910;--muted:#707070}
+.copy{pointer-events:none}
+p{font-size:clamp(16px,1.35vw,23px);line-height:1.48;color:#ced5df;max-width:22em;text-wrap:balance}
+#next{pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;margin-left:-16px;transform:translateY(6px);padding-bottom:12px;font:20px/1 Arial}
+#directions{position:absolute;right:2.5%;bottom:13%;width:clamp(104px,9vw,160px);filter:drop-shadow(0 1px 4px #000);font:13px monospace;color:#858585;fill:currentColor}
+#key{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;font:13px monospace;margin:22px 0 10px;width:fit-content}
+#key span:before{content:"";display:inline-block;border-radius:50%;width:9px;height:9px;margin-right:8px;background:var(--color)}
+#anatomy,.regional #coding{opacity:0}
+.regional #anatomy{opacity:1}
+#cells:after,#probes:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#050910 1%,#050910da 23%,transparent 59%);z-index:-1}
+#raster{--sucrose:#ff985f;--water:#a79bff;--preference:var(--highlight);--panel:35%;display:block;padding:0}
+#raster .legend{position:absolute;top:11%;width:100%;display:flex;margin:0;font:14px/1.5 "Courier New",monospace;letter-spacing:.13em;text-transform:uppercase;text-shadow:0 0 5px #050910,0 0 12px #050910;z-index:4;pointer-events:none}
+#raster span{text-align:center;flex:0 0 var(--panel);color:var(--water)}
+#raster span:nth-child(2){flex:1;color:var(--preference)}
+#raster span:last-child{color:var(--sucrose)}
+#paths{align-items:start;justify-content:center;text-align:center;padding-top:10svh}
+figure{margin:0}
+figcaption{position:absolute;bottom:15%;text-shadow:0 0 6px #050910;width:40%;left:calc(30% - var(--offset));text-align:center}
+figcaption+figcaption{left:calc(30% + var(--offset));color:#66ffd6}
+.art{object-fit:contain;mix-blend-mode:screen;left:38%;width:65%}
+#atlas{background:black}
+#atlas ul{list-style:none;padding:0;margin:2em 0 0;font:clamp(11px,1vw,16px)/2 "Courier New",monospace;letter-spacing:.08em;text-transform:uppercase;max-width:31vw}
+#atlas li:nth-child(1){color:#8233ff}
+#atlas li:nth-child(2){color:#4cf2f0}
+#atlas li:nth-child(3){color:#fc3}
+#atlas li:nth-child(4){color:#ff59bf}
+#atlas img{width:60%;left:38%;height:84%;top:8%}
+#cells img{object-fit:cover;left:22%;width:78%;mask-image:linear-gradient(90deg,transparent,black 42%)}
+button{pointer-events:auto;background:none;color:white;border:0;padding:10px 0;cursor:pointer;display:inline-block;margin-top:20px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(max-aspect-ratio: 4/5){
+header{font-size:13px}
+section{align-items:end;padding:0 6vw 16svh}
+p{font-size:15px}
+#probes:after,#cells:after{background:linear-gradient(transparent 34%,#050910e8 60%,#050910 85%)}
+.art,#cells img{width:100%;height:56%;left:0;mask-image:none}
+footer,small,figcaption{font-size:10px}
+}
+#population{padding:0 0 0 var(--edge);gap:4vw}
+#population aside{width:21vw}
+#population button{margin:0;padding:0;border:0;width:100%;height:clamp(17px,3.2svh,36px);display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.04em;text-transform:none;color:#b6bdcc}
+#population button[aria-pressed=true]:not(:hover,:focus-visible){color:white}
+#population button[aria-pressed=true]{font-weight:bold}
+#population button b{font-weight:inherit;width:3ch;text-align:left}
+#population button i{flex:1;background:linear-gradient(to right,var(--tint) var(--length),#1b202c var(--length));height:4px}
+#population button span{width:5ch;text-align:right}
+#population button:hover i,#population button[aria-pressed=true] i{height:8px}
+#population #resetHeat{justify-content:space-between;margin-bottom:6px;height:4svh}
+#maps{display:flex;gap:1vw;flex:1;height:100%;position:relative}
+#maps>div{flex:1;display:flex;gap:3px;overflow:hidden;position:relative}
+#maps img{width:0;flex:1}
+#maps img,#bands{position:relative;top:var(--shift,0%);height:calc(100% * var(--zoom,1))}
+#maps strong{position:absolute;top:12%;left:50%;transform:translateX(-50%);font:14px monospace;letter-spacing:.1em;text-shadow:0 1px 5px black;background:#050910ce;padding:4px 9px}
+#maps #rail{flex:none;width:6px}
+#bands{width:100%;display:flex;flex-direction:column}
+@media(prefers-reduced-motion:no-preference){#maps img,#bands{transition:top .65s ease,height .65s ease}}
+
+header{height:auto;padding-top:5svh;align-items:baseline}
+h1{font:300 clamp(20px,2vw,32px)/1.25 "Courier New",monospace}
+header p{margin-top:.8em;max-width:none;font:300 clamp(13px,1.25vw,21px)/1.4 "IBM Plex Mono",monospace;letter-spacing:.045em;color:var(--muted)}
+small{position:absolute;right:var(--edge);bottom:7svh;transform:translateY(50%);z-index:4;text-shadow:0 1px 5px black;text-align:right}
+h2{font:300 clamp(16px,1.55vw,26px)/1.4 "IBM Plex Mono","Courier New",monospace;color:#e0e6ef;text-wrap:balance;text-shadow:0 1px 6px #050910}
+#probes nav{position:absolute;bottom:calc(7svh + 16px);left:var(--edge);display:flex;flex-direction:column;align-items:start;gap:4px;text-shadow:0 1px 4px #050910;font:300 13px/1.6 "IBM Plex Mono","Courier New",monospace;color:#cbd5e4}
+#probes nav a:after{content:" ↗";font-size:11px}
+#probes .copy{position:absolute;top:5svh;right:var(--edge);text-align:right;z-index:4;text-shadow:0 1px 5px #050910}
+#key{color:var(--muted);text-align:left;margin-left:auto}
+#probes:not(.regional) #key{visibility:hidden}
+#mode{display:block;margin-left:auto;width:150px;white-space:nowrap;text-align:center}
+#probes:after{transform:scaleX(-1)}
+#probes nav{z-index:4}
+#probes header{padding-bottom:4svh;background:linear-gradient(#050910 10%,#050910ba 65%,transparent)}
+h2 a,.legend a,.region-title a{pointer-events:auto}
+h2 a:hover,.legend a:hover,.region-title a:hover{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
+#probes .legend,.region-title{color:var(--muted);font:14px/1.5 "Courier New",monospace;text-transform:uppercase;letter-spacing:.13em}
+#probes .legend span:first-child{color:#ac84ff}
+#probes .legend span:last-child{color:#4cf2f0}
+.region-title,.regional .legend{display:none}
+.regional .region-title{display:block}
+#raster h2{position:absolute;left:calc(var(--panel) + 2vw);top:62%;transform:translateY(-50%);width:18vw;font-size:min(1.55vw,3.5svh,26px)}
+
+#atlas h2{max-width:30vw}
+#population h2{margin-bottom:2svh}
+@media(max-width:800px){
+#raster{--panel:24%}
+#raster h2{width:32vw;font-size:min(3.9vw,16px)}
+#raster .legend,#probes .legend,.region-title{font-size:10px}
+}
+@media(max-aspect-ratio:4/5){
+header{padding-top:3svh}
+header p{margin-top:.4em}
+small{max-width:53vw;font-size:9px}
+#next{font-size:17px}
+
+#atlas h2{max-width:100%}
+#probes nav{font-size:clamp(10px,3vw,13px)}
+#probes .copy{top:max(15svh,116px)}
+#key{grid-template-columns:repeat(5,1fr);gap:5px 10px;font-size:11px;margin:8px 0 0 auto}
+#mode{margin-top:4px}
+#probes:after{background:linear-gradient(#050910 18%,#050910dd 25%,transparent 42%,transparent 66%,#050910 82%)}
+#directions{bottom:22%;width:80px}
+#raster .legend,#probes .legend,.region-title{font-size:10px}
+#raster .legend{top:15%}
+#atlas img{width:100%;left:0;height:42%;top:1%}
+#atlas ul{max-width:100%;font-size:clamp(11px,3.3vw,13px);line-height:1.55;margin:1em 0 0}
+#population{align-items:stretch;padding:3svh 0 14svh;flex-direction:column;gap:2svh}
+#population aside{width:90%;margin:auto}
+
+#regionList{display:grid;grid-template-columns:1fr 1fr;column-gap:6vw}
+#population button{font-size:10px;gap:4px}
+#maps{min-height:0}
+}
+#prediction{font:clamp(12px,1.1vw,18px)/1.3 "Courier New",monospace;color:#dbe4ef}
+#prediction h2{position:absolute;top:9%;left:5%;width:min(25ch,47%);text-align:left;z-index:1}
+#prediction svg{display:block;width:100%;height:100%;overflow:visible}
+#prediction path{vector-effect:non-scaling-stroke}
+#response{position:absolute;inset:10% 0}
+#rpe{position:absolute;right:5%;text-align:right;top:9%;width:min(36%,510px);font:clamp(11px,1vw,15px)/1.4 "Courier New",monospace;text-transform:uppercase;letter-spacing:.13em}
+#rpe .scale,#rpe .ticks{width:50%;margin-left:auto}
+#rpe .scale{display:flex;height:10px;margin:8px 0 4px auto}
+#rpe .scale i{flex:1}
+#rpe .ticks{display:flex;justify-content:space-between;font-size:.86em;letter-spacing:0;color:#b7c2d0}
+#rpe .ticks span{width:0;display:flex;justify-content:center;white-space:nowrap}
+@media(max-width:850px){
+#rpe{width:39%;font-size:10px}
+}
+@media(max-aspect-ratio:4/5){
+#rpe{top:5%}
+#prediction h2{top:5%;font-size:clamp(13px,3.5vw,18px)}
+}
+</style>
+<main>
+<section id="probes" class="regional">
+<small>01 / Neuron recording sites · Feature coding</small>
+<header><div><h1>David Ottenheimer</h1><p>Computational scientist<br>Experimental neuroscientist</p></div>
+</header>
+<nav aria-label="External links">
+<a href="https://github.com/djottenheimer" target="_blank" rel="noopener">GitHub</a>
+<a href="https://www.linkedin.com/in/davidottenheimer" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://scholar.google.com/citations?user=c877OEsAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+<a href="https://digitalbiotech.com/" target="_blank" rel="noopener">Digital Biotechnologies</a>
+<a href="https://www.mirror.co.uk/news/us-news/blame-sausage-rolls-bad-eating-13446989" target="_blank" rel="noopener">Sausage Rolls</a>
+</nav>
+<canvas id="anatomy" aria-hidden="false" aria-label="All recorded neurons colored by brain region"></canvas>
+<canvas id="coding" aria-hidden="true" aria-label="Projected Neuropixels recording sites colored by cue or lick coding"></canvas>
+<div class="copy">
+<div class="legend"><a href="https://pubmed.ncbi.nlm.nih.gov/37382590/" target="_blank" rel="noopener"><span>Detect</span> &amp; <span>React</span></a></div>
+<div class="region-title"><a href="https://pubmed.ncbi.nlm.nih.gov/37382590/" target="_blank" rel="noopener">Brain region</a></div>
+<div id="key"></div>
+<button id="mode">Neural codes →</button>
+</div>
+<svg id="directions" viewBox="0 0 132 142" role="img" aria-label="Increasing dorsoventral, anteroposterior and mediolateral coordinates">
+<defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4 0 8Z"/></marker>
+<linearGradient id="apNear"><stop stop-color="white" stop-opacity="0" offset="0"/><stop stop-color="white" offset="1"/></linearGradient>
+<linearGradient id="apFar"><stop stop-color="white" stop-opacity=".52" offset="0"/><stop stop-color="white" stop-opacity="0" offset="1"/></linearGradient>
+<mask id="apSharp" maskUnits="userSpaceOnUse" x="0" y="0" width="132" height="142"><rect x="47" width="70" height="142" fill="url(#apNear)"/></mask>
+<mask id="apSoft" maskUnits="userSpaceOnUse" x="0" y="0" width="132" height="142"><rect x="35" width="82" height="142" fill="url(#apFar)"/></mask>
+<filter id="apBlur" filterUnits="userSpaceOnUse" x="0" y="0" width="132" height="142"><feGaussianBlur stdDeviation="1.35"/></filter>
+</defs>
+<g stroke="currentColor" stroke-width="1.5" marker-end="url(#tip)"></g>
+</svg>
+</section>
+<section id="raster">
+<small>02 / Neural spike raster · Choice behavior</small>
+<canvas aria-label="Sucrose and water trials run from early to late. The center shows an example session from top to bottom. The green preference line shifts from water on the left toward sucrose on the right."></canvas>
+<div class="legend"><span>Water</span><span>Preference</span><span>Sucrose</span></div>
+<h2><a href="https://pubmed.ncbi.nlm.nih.gov/33148649/" target="_blank" rel="noopener">How do neurons track preference?</a></h2>
+
+</section>
+<section id="prediction">
+<small>03 / Computational modeling · Population activity</small>
+<h2><a href="https://pubmed.ncbi.nlm.nih.gov/32778791/" target="_blank" rel="noopener">How does the brain update expectations?</a></h2>
+<div id="response">
+<svg viewBox="0 -220 1000 310" preserveAspectRatio="none" role="img" aria-label="Mean firing around reward delivery, grouped by prediction error. Shading shows standard error.">
+</svg>
+</div>
+<div id="rpe" aria-label="Reward prediction errors in z-scores">
+<div>Reward prediction errors</div>
+<div class="scale"></div>
+<div class="ticks"><span>−</span><span>0</span><span>+</span></div>
+</div>
+</section>
+<section id="atlas">
+<small>04 / Multiregion integration · snRNA-seq</small><img class="art" src="gallery/regions.webp" alt="UMAP of neurons colored by brain region">
+<div class="copy"><h2><a href="https://pubmed.ncbi.nlm.nih.gov/41337598/" target="_blank" rel="noopener">Are brain regions transcriptionally unique?</a></h2>
+<ul><li>Ventral pallidum</li><li>Nucleus accumbens</li><li>Bed nucleus of the stria terminalis</li><li>Preoptic area</li></ul></div></section>
+<section id="cells">
+<small>05 / Pixelwise cue responses · Calcium imaging</small><img class="art" src="gallery/cell0.webp" alt="Calcium imaging map colored by response to a cue">
+<div class="copy"><h2><a href="https://pubmed.ncbi.nlm.nih.gov/37382590/" target="_blank" rel="noopener">Do neural codes persist?</a></h2><button>Next view &nbsp; 01 / 05 →</button></div></section>
+<section id="population">
+<small>06 / Olfactory cue responses · 5,332 neurons in 13 regions</small>
+<aside>
+<h2><a href="https://pubmed.ncbi.nlm.nih.gov/37382590/" target="_blank" rel="noopener">Where do neural codes live?</a></h2>
+<button id="resetHeat" aria-pressed="true">All regions <span>5,332</span></button>
+<div id="regionList" aria-label="Zoom by brain region"></div></aside>
+<div id="maps" role="img" aria-label="Six heatmaps of activity after odor onset, grouped by brain region. Warm colors indicate increases and cool colors indicate decreases.">
+<div id="rail"><div id="bands"></div></div>
+<div><img loading="lazy" alt="" src="gallery/heat0.webp"><img loading="lazy" alt="" src="gallery/heat1.webp"><strong>CS+</strong></div>
+<div><img loading="lazy" alt="" src="gallery/heat2.webp"><img loading="lazy" alt="" src="gallery/heat3.webp"><strong>CS50</strong></div>
+<div><img loading="lazy" alt="" src="gallery/heat4.webp"><img loading="lazy" alt="" src="gallery/heat5.webp"><strong>CS−</strong></div>
+</div></section>
+<section id="paths">
+<small>07 / Behavior heatmap · Optogenetics</small><figure><canvas aria-label="Rat positions after sucrose with and without laser inhibition"></canvas><figcaption>Sucrose</figcaption><figcaption>Sucrose + laser</figcaption></figure>
+<div class="copy"><h2><a href="https://pubmed.ncbi.nlm.nih.gov/32778791/" target="_blank" rel="noopener">How does the brain learn from feedback?</a></h2></div></section>
+</main>
+<footer><a id="next" href="#raster" aria-label="Next figure">↓</a></footer>
+<script src="gallery/points.js"></script>
+<script src="gallery/choices.js"></script>
+<script src="gallery/prediction-data.js"></script>
+<script src="gallery/prediction.js"></script>
+<script src="gallery/show.js"></script>
+</html>

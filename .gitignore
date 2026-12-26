@@ -1,0 +1,22 @@
+# Only include reviewed site files. Add new public assets here before staging.
+/*
+!/.gitignore
+!/README.md
+!/landing-page.md
+!/index.html
+!/gallery/
+
+/gallery/*
+!/gallery/choices.js
+!/gallery/points.js
+!/gallery/prediction-data.js
+!/gallery/prediction.js
+!/gallery/show.js
+!/gallery/cell[0-4].webp
+!/gallery/heat[0-5].webp
+!/gallery/regions.webp
+!/gallery/fonts/
+
+/gallery/fonts/*
+!/gallery/fonts/ibm-plex-mono-300-normal.woff2
+!/gallery/fonts/ibm-plex-mono-LICENSE.txt
