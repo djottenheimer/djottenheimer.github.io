@@ -106,7 +106,8 @@ footer,small,figcaption{font-size:10px}
 #population button[aria-pressed=true]:not(:hover,:focus-visible){color:white}
 #population button[aria-pressed=true]{font-weight:bold}
 #population button b{font-weight:inherit;width:3ch;text-align:left}
-#population button i{flex:1;background:linear-gradient(to right,var(--tint) var(--length),#1b202c var(--length));height:4px}
+#population button i{flex:1;background:#1b202c;height:4px}
+#population button i::before{content:"";display:block;width:var(--length);height:100%;background:var(--tint)}
 #population button span{width:5ch;text-align:right}
 #population button:hover i,#population button[aria-pressed=true] i{height:8px}
 #population #resetHeat{justify-content:space-between;margin-bottom:6px;height:4svh}
