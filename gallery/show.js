@@ -44,11 +44,11 @@ mode.onclick = () => {
   coding.setAttribute('aria-hidden',regional)
   anatomy.setAttribute('aria-hidden',!regional)
 }
-const button = document.querySelector('#cells button')
+const button = document.querySelector('#imaging button')
 let field = 0
 button.onclick = () => {
   field = (field+1)%5
-  document.querySelector('#cells img').src = 'gallery/cell'+field+'.webp'
+  document.querySelector('#imaging img').src = 'gallery/cell'+field+'.webp'
   button.textContent = 'Next view   0'+(field+1)+' / 05 →'
 }
 
@@ -158,7 +158,7 @@ function render(){
   draw(coding,0)
   draw(anatomy,0)
   draw(document.querySelector('#raster canvas'),1)
-  draw(document.querySelector('#paths canvas'),2)
+  draw(document.querySelector('#opto canvas'),2)
   update()
 }
 // All four canvases fill a scene. Ignore window resizes that leave it unchanged.
