@@ -2,11 +2,7 @@
 /*
 !/.gitignore
 !/README.md
-!/landing-page.md
 !/index.html
-!/favicon.svg
-!/favicon.png
-!/apple-touch-icon.png
 !/gallery/
 
 /gallery/*
@@ -18,7 +14,12 @@
 !/gallery/cell[0-4].webp
 !/gallery/heat[0-5].webp
 !/gallery/regions.webp
+!/gallery/reward-prediction.png
 !/gallery/fonts/
+!/gallery/icons/
+/gallery/icons/*
+!/gallery/icons/favicon.png
+!/gallery/icons/apple-touch-icon.png
 
 /gallery/fonts/*
 !/gallery/fonts/ibm-plex-mono-300-normal.woff2
