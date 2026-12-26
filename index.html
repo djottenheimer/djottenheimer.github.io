@@ -2,6 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050910">
 <title>Neuroscience — David Ottenheimer</title>
 <style>
 @font-face{font-family:"IBM Plex Mono";src:url("gallery/fonts/ibm-plex-mono-300-normal.woff2") format("woff2");font-weight:300;font-display:swap}
@@ -18,7 +19,8 @@ footer{position:fixed;pointer-events:none;bottom:0;background:none;height:14svh}
 section:before{content:"";position:absolute;inset:auto 0 0;height:14svh;background:linear-gradient(transparent,#050910e8);pointer-events:none}
 small,footer,button,figcaption{font:11px/1.5 'Courier New',monospace;letter-spacing:.13em;text-transform:uppercase}
 small{color:#ccd7e7}
-section{height:100vh;height:100dvh;min-height:520px;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;isolation:isolate;display:flex;align-items:center;padding:0 7vw}
+section{height:100vh;height:100svh;min-height:520px;position:relative;overflow:hidden;scroll-snap-align:start;scroll-snap-stop:always;isolation:isolate;display:flex;align-items:center;padding:0 7vw}
+section + section{margin-top:clamp(48px,10svh,120px)}
 canvas,.art{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
 #probes{background:#050910;--muted:#707070}
 .copy{pointer-events:none}
@@ -49,7 +51,13 @@ figcaption+figcaption{left:calc(30% + var(--offset));color:#66ffd6}
 #atlas img{width:60%;left:38%;height:84%;top:8%}
 #cells img{object-fit:cover;left:22%;width:78%;mask-image:linear-gradient(90deg,transparent,black 42%)}
 button{pointer-events:auto;background:none;color:white;border:0;padding:10px 0;cursor:pointer;display:inline-block;margin-top:20px}
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:no-preference){html,main{scroll-behavior:smooth}}
+/* Keep the browser toolbar stable while swiping between scenes. */
+@media(pointer:coarse){
+html{overflow:hidden;scroll-snap-type:none}
+main{position:fixed;inset:0;overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-type:y mandatory}
+section{height:100%}
+}
 @media(max-aspect-ratio: 4/5){
 header{font-size:13px}
 section{align-items:end;padding:0 6vw 16svh}
@@ -234,5 +242,5 @@ small{max-width:53vw;font-size:9px}
 <script src="gallery/choices.js"></script>
 <script src="gallery/prediction-data.js"></script>
 <script src="gallery/prediction.js?v=2"></script>
-<script src="gallery/show.js"></script>
+<script src="gallery/show.js?v=2"></script>
 </html>

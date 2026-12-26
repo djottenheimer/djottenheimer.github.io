@@ -11,6 +11,7 @@ function update() {
   next.setAttribute('aria-label', last ? 'Back to top' : 'Next figure')
 }
 addEventListener('scroll',update)
+document.querySelector('main').addEventListener('scroll',update)
 const rotation = .78
 // Positive coordinate vectors from the left plot in eLife Fig. 2E.
 const axes = document.querySelector('#directions g')
@@ -160,8 +161,9 @@ function render(){
   draw(document.querySelector('#paths canvas'),2)
   update()
 }
-render()
-addEventListener('resize',render)
+// All four canvases fill a scene. Ignore window resizes that leave it unchanged.
+const sceneResize = new ResizeObserver(render)
+sceneResize.observe(sections[0])
 
 // Fig. 2 supplement 1B uses the same region order and proportions as Fig. 2A.
 // Zoom the published image strips together, without inferring single-cell values.
