@@ -37,20 +37,50 @@ const mode = document.querySelector('#mode')
 const coding = document.querySelector('#coding')
 const anatomy = document.querySelector('#anatomy')
 let regional = sections[0].classList.contains('regional')
-mode.onclick = () => {
+function toggleProbes() {
   regional = !regional
   sections[0].classList.toggle('regional',regional)
   mode.textContent = regional ? 'Neural codes →' : '← Brain regions'
   coding.setAttribute('aria-hidden',regional)
   anatomy.setAttribute('aria-hidden',!regional)
 }
+mode.onclick = toggleProbes
 const button = document.querySelector('#imaging button')
 let field = 0
-button.onclick = () => {
-  field = (field+1)%5
+function changeField(step) {
+  field = (field+step+5)%5
   document.querySelector('#imaging img').src = 'gallery/cell'+field+'.webp'
   button.textContent = 'Next view   0'+(field+1)+' / 05 →'
 }
+button.onclick = () => changeField(1)
+
+// Leave scrolling and pinch zoom to the browser. Reject drags that start vertically.
+function enableSwipe(scene, changeView) {
+  let start
+  scene.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null
+  }, {passive:true})
+  scene.addEventListener('touchmove', event => {
+    if (!start) return
+    const touch = event.touches[0]
+    const dx = Math.abs(touch.clientX-start.clientX)
+    const dy = Math.abs(touch.clientY-start.clientY)
+    if (dy > 12 && dy >= dx) start = null
+  }, {passive:true})
+  scene.addEventListener('touchcancel', () => { start = null })
+  scene.addEventListener('touchend', event => {
+    if (!start) return
+    const touch = event.changedTouches[0]
+    const dx = touch.clientX-start.clientX
+    const dy = touch.clientY-start.clientY
+    start = null
+    if (Math.abs(dx) >= 44 && Math.abs(dx) > 2*Math.abs(dy)) {
+      changeView(dx < 0 ? 1 : -1)
+    }
+  }, {passive:true})
+}
+enableSwipe(document.querySelector('#probes'), toggleProbes)
+enableSwipe(document.querySelector('#imaging'), changeField)
 
 function draw(canvas,index) {
   const w = canvas.clientWidth, h = canvas.clientHeight
